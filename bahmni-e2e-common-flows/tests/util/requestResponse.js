@@ -124,8 +124,9 @@ async function checkCdssIsEnabled() {
             'Authorization': `Basic ${process.env.admin}`
         }
     });
-    var jsonData = response.data
-    return jsonData;
+    var settings = response.data || [];
+    var cdssSetting = settings.find((setting) => setting.property === 'cdss.enable');
+    return cdssSetting ? cdssSetting.value === 'true' : false;
 
 }
 
