@@ -214,7 +214,7 @@ async function findDiagnosis(diagnosisName) {
 }
 
 step("Verify CDSS is enabled in openMRS in order to trigger contraindication alerts", async function () {
-    var cdssEnable = requestResponse.checkCdssIsEnabled()
+    var cdssEnable = await requestResponse.checkCdssIsEnabled()
     assert.ok(cdssEnable)
 });
 
